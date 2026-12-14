@@ -122,14 +122,18 @@ textarea{min-height:90px;resize:vertical}
 .esg .bar i{background:var(--ok)}
 .sel{grid-row:1/4;grid-column:2;min-height:44px;border-radius:12px;border:2px solid var(--plum);background:transparent;color:var(--plum);font-weight:800;padding:6px 14px}
 .esg .sel{border-color:var(--line);color:var(--soft)}
-.fRes{display:grid;grid-template-columns:minmax(0,1fr) 90px;gap:10px;margin-top:12px;align-items:end}
+.fRes{display:grid;grid-template-columns:minmax(0,160px);gap:10px;margin-top:12px;align-items:end}
+.conf{background:var(--lil2);border-radius:18px;padding:16px;margin-top:12px}
+.conf p{margin:0 0 12px;font-weight:700}
+.conf .acoes{display:flex;gap:10px;flex-wrap:wrap}
+.conf a.btn{text-decoration:none;display:inline-flex;align-items:center}
 .fRes .acoes{grid-column:1/-1;display:flex;gap:10px;flex-wrap:wrap}
 .filtro{display:flex;gap:10px;align-items:center;margin-bottom:6px;font-weight:700}
 .filtro input{width:22px;min-height:22px;height:22px;accent-color:var(--plum)}
 </style>
 <section id="presentes" hidden>
  <h2>Lista de presentes</h2>
- <p class="sub">Escolha um presente para a Luísa. Você vê quantos ainda faltam de cada item. Seu nome fica só com a família, para a gente agradecer, e ninguém mais vê quem escolheu o quê.</p>
+ <p class="sub">Escolha um presente para a Luísa. Você vê quantos ainda faltam de cada item. A escolha é anônima: ninguém, nem a família, fica sabendo quem escolheu o quê.</p>
  <label class="filtro"><input type="checkbox" id="soFalta" checked> Mostrar só o que ainda falta</label>
  <div id="lista"><p class="carregando">Carregando a lista…</p></div>
 </section>
@@ -170,11 +174,11 @@ td.n{text-align:right;font-variant-numeric:tabular-nums}
   </div>
   <div class="tabs" id="dTabs">
    <button data-t="tConv" aria-pressed="true">Convidados</button>
-   <button data-t="tRes" aria-pressed="false">Quem dá o quê</button>
+   <button data-t="tRes" aria-pressed="false">Últimas escolhas</button>
    <button data-t="tItens" aria-pressed="false">Por item</button>
   </div>
   <div id="tConv"><div class="scroll"><table class="stack"><thead><tr><th>Nome</th><th>Vem?</th><th>Adultos</th><th>Crianças</th><th>Recado</th><th>Quando</th><th></th></tr></thead><tbody id="bConv"></tbody></table></div></div>
-  <div id="tRes" hidden><div class="scroll"><table class="stack"><thead><tr><th>Presente</th><th>Quem</th><th>Qtd</th><th>Quando</th><th></th></tr></thead><tbody id="bRes"></tbody></table></div></div>
+  <div id="tRes" hidden><div class="scroll"><table class="stack"><thead><tr><th>Presente</th><th>Qtd</th><th>Quando</th><th></th></tr></thead><tbody id="bRes"></tbody></table></div></div>
   <div id="tItens" hidden><div class="barras" id="bItens"></div></div>
   <div class="ferr">
    <button class="btn ghost" id="csvConv">Baixar convidados (CSV)</button>
@@ -254,12 +258,11 @@ function desenha(){
     <button class="sel" ${esg?'disabled':''} aria-expanded="${aberto===i.id}">${esg?'Completo':'Vou dar'}</button>
     <span class="ct">${esg?'Já temos todos 💜':`Faltam ${falta} de ${i.limite}`}${i.nota?' · '+esc(i.nota):''}${link}</span>
     <div class="bar"><i style="width:${i.limite?Math.min(100,i.reservados/i.limite*100):100}%"></i></div></div>
-    ${aberto===i.id&&!esg?`<form class="fRes"><div><label for="rN">Seu nome</label><input id="rN" maxlength="80" autocomplete="name" required></div>
-     <div><label for="rQ">Quantos</label><select id="rQ">${Array.from({length:Math.min(falta,10)},(_,k)=>`<option>${k+1}</option>`).join('')}</select></div>
+    ${aberto===i.id&&!esg?`<form class="fRes"><div><label for="rQ">Quantos você vai dar?</label><select id="rQ">${Array.from({length:Math.min(falta,10)},(_,k)=>`<option>${k+1}</option>`).join('')}</select></div>
      <div class="acoes"><button class="btn" type="submit">Confirmar presente</button><button class="btn ghost" type="button" data-cancel>Cancelar</button></div><div class="saida" role="status" style="grid-column:1/-1"></div></form>`:''}
    </div>`}).join('')}</div>`}).join('');
  $('#lista').innerHTML=html||'<p class="carregando">A lista está completa! Obrigada a todos 💜</p>';
- if(aberto){const n=$('#rN');if(n)n.focus()}
+ if(aberto){const n=$('#rQ');if(n)n.focus()}
 }
 $('#soFalta').addEventListener('change',desenha);
 $('#lista').addEventListener('click',e=>{
@@ -268,14 +271,17 @@ $('#lista').addEventListener('click',e=>{
 });
 $('#lista').addEventListener('submit',async e=>{
  e.preventDefault();const f=e.target,out=f.querySelector('.saida'),id=f.closest('.item').dataset.id;
- const nome=f.querySelector('#rN').value.trim(),q=parseInt(f.querySelector('#rQ').value)||1;
- if(nome.length<2){msg(out,'err','Escreva seu nome, por favor.');return}
+ const q=parseInt(f.querySelector('#rQ').value)||1;
  const b=f.querySelector('button[type=submit]');b.disabled=true;
  try{
-  await rpc('reservar_presente',{p_id:id,p_nome:nome,p_qtd:q});
+  await rpc('reservar_presente',{p_id:id,p_qtd:q});
   const it=itens.find(i=>i.id===id);aberto=null;await carregar();
   const el=document.querySelector(`.item[data-id="${CSS.escape(id)}"]`);
-  const ok=document.createElement('div');ok.className='msg ok';ok.textContent=`Obrigada, ${nome}! ${q>1?q+' unidades de ':''}${it?it.nome:'Presente'} ficou reservado para você.`;
+  const nomeIt=it?it.nome:'presente';
+  const txt=`🎁 Chá da Luísa · sábado, 23 de janeiro\nMeu presente: ${q>1?q+' × ':''}${nomeIt}\nJá está reservado na lista: https://gabrielbussolo10.github.io/cha-da-luisa/#presentes`;
+  const ok=document.createElement('div');ok.className='conf';ok.setAttribute('role','status');
+  ok.innerHTML=`<p>Obrigada! ${esc(q>1?q+' × ':'')}${esc(nomeIt)} está reservado. Guarde a confirmação para não esquecer:</p><div class="acoes"><a class="btn" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent(txt)}">Enviar para meu WhatsApp</a><button class="btn ghost" type="button" data-copiar>Copiar</button></div>`;
+  ok.querySelector('[data-copiar]').addEventListener('click',async ev=>{try{await navigator.clipboard.writeText(txt);ev.target.textContent='Copiado!'}catch{ev.target.textContent='Não deu para copiar'}});
   if(el)el.append(ok);else $('#lista').prepend(ok);
  }catch(err){
   const m=(err.message||'');
@@ -308,7 +314,7 @@ function desDash(){
  const tot=p.reduce((a,i)=>a+i.limite,0),res=p.reduce((a,i)=>a+Math.min(i.reservados,i.limite),0);
  $('#kPresV').textContent=`${res} de ${tot}`;
  $('#bConv').innerHTML=c.length?c.map(x=>`<tr><td data-l="Nome"><b>${esc(x.nome)}</b></td><td data-l="Vem?">${esc(rot[x.vem]||x.vem)}</td><td data-l="Adultos" class="n">${esc(x.adultos)}</td><td data-l="Crianças" class="n">${esc(x.criancas)}</td><td data-l="Recado">${esc(x.mensagem)}</td><td data-l="Quando">${esc(quando(x.criado_em))}</td><td><button class="del" data-tipo="convidado" data-id="${esc(x.id)}" aria-label="Apagar">×</button></td></tr>`).join(''):'<tr><td colspan="7">Nenhuma resposta ainda.</td></tr>';
- $('#bRes').innerHTML=r.length?r.map(x=>`<tr><td data-l="Presente"><b>${esc(x.presente)}</b></td><td data-l="Quem">${esc(x.nome)}</td><td data-l="Qtd" class="n">${esc(x.qtd)}</td><td data-l="Quando">${esc(quando(x.criado_em))}</td><td><button class="del" data-tipo="reserva" data-id="${esc(x.id)}" aria-label="Apagar">×</button></td></tr>`).join(''):'<tr><td colspan="5">Nenhum presente escolhido ainda.</td></tr>';
+ $('#bRes').innerHTML=r.length?r.map(x=>`<tr><td data-l="Presente"><b>${esc(x.presente)}</b></td><td data-l="Qtd" class="n">${esc(x.qtd)}</td><td data-l="Quando">${esc(quando(x.criado_em))}</td><td><button class="del" data-tipo="reserva" data-id="${esc(x.id)}" aria-label="Apagar">×</button></td></tr>`).join(''):'<tr><td colspan="4">Nenhum presente escolhido ainda.</td></tr>';
  $('#bItens').innerHTML=p.map(i=>`<div class="row"><span><b>${esc(i.nome)}</b> <span class="ct">· ${esc(i.cat)}</span></span><span class="ct" style="text-align:right">${i.reservados} de ${i.limite}</span><div class="bar"><i style="width:${i.limite?Math.min(100,i.reservados/i.limite*100):100}%"></i></div></div>`).join('');
 }
 $('#fCod').addEventListener('submit',e=>{e.preventDefault();codigo=$('#cod').value.trim();if(codigo)painel()});
@@ -321,7 +327,7 @@ $('#dash').addEventListener('click',async e=>{
 function csv(nome,linhas){const t='﻿'+linhas.map(l=>l.map(v=>`"${String(v??'').replace(/"/g,'""')}"`).join(';')).join('\n');
  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([t],{type:'text/csv;charset=utf-8'}));a.download=nome;document.body.append(a);a.click();a.remove()}
 $('#csvConv').addEventListener('click',()=>csv('convidados.csv',[['Nome','Vem','Adultos','Crianças','Recado','Quando'],...(dados.convidados||[]).map(x=>[x.nome,rot[x.vem]||x.vem,x.adultos,x.criancas,x.mensagem,quando(x.criado_em)])]));
-$('#csvRes').addEventListener('click',()=>csv('presentes.csv',[['Presente','Categoria','Quem','Quantidade','Quando'],...(dados.reservas||[]).map(x=>[x.presente,x.cat,x.nome,x.qtd,quando(x.criado_em)])]));
+$('#csvRes').addEventListener('click',()=>csv('presentes.csv',[['Presente','Categoria','Escolhidos','Limite'],...(dados.presentes||[]).map(x=>[x.nome,x.cat,x.reservados,x.limite])]));
 $('#atual').addEventListener('click',painel);
 $('#sair').addEventListener('click',()=>{codigo='';dados=null;try{sessionStorage.removeItem('cod_cha')}catch{};$('#cod').value='';$('#dash').hidden=true;$('#fCod').hidden=false;msg($('#cOut'),'','')});
 
