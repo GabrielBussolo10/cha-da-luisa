@@ -10,10 +10,11 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#fff,#1b1328);--ink:light-dark(#2b1a47,#efe8ff);--soft:light-dark(#6b5a88,#b9a9d6);--lil:light-dark(#d9ccf5,#3a2a5c);--lil2:light-dark(#f4effc,#251a38);--plum:light-dark(#5b3c99,#c9b5f5);--acc:light-dark(#f0b429,#f5c451);--ok:light-dark(#2e7d4f,#7fd1a0);--err:light-dark(#b3261e,#ffb4ab);--line:light-dark(#e6ddf5,#3a2d52)}
+@font-face{font-family:Coquette;src:url(coquette.woff) format('woff'),url(coquette.ttf) format('truetype');font-display:swap}
+:root{color-scheme:light;--bg:#fcf2f2;--card:#fff;--ink:#4a2a5e;--soft:#7a6386;--lil:#d3ace8;--lil2:#f4e6f7;--plum:#7d4a9e;--edge:#b98ad6;--acc:#f9e29c;--acc2:#fdf3d0;--ok:#2e7d4f;--err:#b3261e;--line:#efdfe8}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3{font-family:Fraunces,Georgia,serif;font-weight:600;line-height:1.05;margin:0}
+h1,h2,h3{font-family:Coquette,Fraunces,Georgia,serif;font-weight:400;line-height:1.1;margin:0;color:var(--ink)}
 button,input,select,textarea{font:inherit;color:inherit}
 button{cursor:pointer}
 :focus-visible{outline:3px solid var(--plum);outline-offset:2px}
@@ -25,11 +26,11 @@ button{cursor:pointer}
 <body>
 
 <style>
-header{background:var(--lil);padding:36px 0 28px;text-align:center}
+header{background:var(--lil);padding:34px 0 30px;text-align:center;border-bottom:6px solid var(--acc)}
 header svg{width:120px;height:auto;display:block;margin:0 auto 10px}
-header h1{font-size:clamp(40px,10vw,60px)}
-header p{margin:8px 0 0;font-weight:700;color:var(--soft)}
-header .data{display:inline-block;margin-top:14px;background:var(--bg);border-radius:999px;padding:8px 18px;font-weight:800}
+header h1{font-size:clamp(60px,16vw,92px)}
+header p{margin:8px 0 0;font-weight:700;color:var(--ink)}
+header .data{display:inline-block;margin-top:14px;background:var(--acc);border-radius:999px;padding:8px 18px;font-weight:800}
 </style>
 <header>
  <div class="wrap">
@@ -40,7 +41,7 @@ header .data{display:inline-block;margin-top:14px;background:var(--bg);border-ra
    <path d="M120 34l3.5 7 7.5 1-5.5 5 1.5 7.5-7-3.5-7 3.5 1.5-7.5-5.5-5 7.5-1z" fill="var(--bg)" stroke="var(--plum)" stroke-width="2"/>
    <path d="M60 36c5-5 12-7 20-7s15 2 20 7l12 10-8 10-7-5v56H63V51l-7 5-8-10z" fill="var(--bg)" stroke="var(--plum)" stroke-width="3" stroke-linejoin="round"/>
    <path d="M71 32c2 4 6 6 9 6s7-2 9-6" fill="none" stroke="var(--plum)" stroke-width="3"/>
-   <text x="80" y="88" text-anchor="middle" font-family="Fraunces,Georgia,serif" font-size="28" fill="var(--plum)">L</text>
+   <text x="80" y="88" text-anchor="middle" font-family="Coquette,Georgia,serif" font-size="34" fill="var(--plum)">L</text>
   </svg>
   <h1>Chá da Luísa</h1>
   <p>A Lê e o Gab esperam você para celebrar a chegada da nossa filha</p>
@@ -52,17 +53,17 @@ header .data{display:inline-block;margin-top:14px;background:var(--bg);border-ra
 nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
 nav .wrap{display:flex;gap:6px;justify-content:center;padding-top:8px;padding-bottom:8px}
 nav a{text-decoration:none;color:var(--ink);font-weight:800;padding:10px 18px;border-radius:999px;min-height:44px;display:flex;align-items:center}
-nav a[aria-current=page]{background:var(--plum);color:var(--bg)}
+nav a[aria-current=page]{background:var(--lil);color:var(--ink)}
 main{padding:26px 0 40px}
-h2{font-size:32px;margin-bottom:6px}
+h2{font-size:clamp(44px,11vw,56px);line-height:1.2;margin-bottom:14px}
 .sub{color:var(--soft);margin:0 0 20px;max-width:60ch}
-.card{background:var(--lil2);border-radius:20px;padding:18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px}
 label{display:block;font-weight:800;font-size:15px;margin-bottom:4px}
-input,select,textarea{width:100%;min-height:46px;border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:var(--bg);font-size:16px}
+input,select,textarea{width:100%;min-height:46px;border:1px solid var(--edge);border-radius:12px;padding:10px 12px;background:#fff;font-size:16px}
 textarea{min-height:90px;resize:vertical}
-.btn{min-height:48px;border:0;border-radius:14px;padding:10px 22px;font-weight:800;background:var(--plum);color:var(--bg)}
+.btn{min-height:48px;border:0;border-radius:14px;padding:10px 22px;font-weight:800;background:var(--lil);color:var(--ink)}
 .btn:disabled{opacity:.5;cursor:default}
-.btn.ghost{background:transparent;color:var(--plum);border:2px solid var(--plum)}
+.btn.ghost{background:transparent;color:var(--ink);border:2px solid var(--lil)}
 .msg{border-radius:14px;padding:12px 14px;margin-top:14px;font-weight:700}
 .msg.ok{background:color-mix(in srgb,var(--ok) 15%,transparent);color:var(--ok)}
 .msg.err{background:color-mix(in srgb,var(--err) 15%,transparent);color:var(--err)}
@@ -79,30 +80,24 @@ textarea{min-height:90px;resize:vertical}
 #fPres{display:grid;gap:14px}
 .linha{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
 .vem{display:flex;gap:8px;flex-wrap:wrap}
-.vem label{flex:1 1 90px;margin:0;font-weight:800;text-align:center;border:2px solid var(--line);border-radius:14px;padding:12px 8px;background:var(--bg);cursor:pointer}
+.vem label{flex:1 1 120px;margin:0;font-weight:800;text-align:center;border:2px solid var(--line);border-radius:14px;padding:12px 8px;background:#fff;cursor:pointer}
 .vem input{position:absolute;opacity:0;width:1px;height:1px}
-.vem input:checked+span{color:var(--plum)}
-.vem label:has(input:checked){border-color:var(--plum);background:var(--lil)}
+.vem input:checked+span{color:var(--ink)}
+.vem label:has(input:checked){border-color:var(--edge);background:var(--lil)}
 .vem label:has(input:focus-visible){outline:3px solid var(--plum);outline-offset:2px}
 </style>
 <section id="presenca" hidden>
  <h2>Confirme sua presença</h2>
- <p class="sub">Conta pra gente se você vem e quantas pessoas vêm com você. Confirme até 16 de janeiro, por favor.</p>
+ <p class="sub">Conta pra gente se você vem. Confirme até 16 de janeiro, por favor.</p>
  <form id="fPres" class="card" novalidate>
   <div><label for="pNome">Seu nome</label><input id="pNome" autocomplete="name" maxlength="80" required></div>
   <fieldset style="border:0;padding:0;margin:0">
    <legend style="font-weight:800;font-size:15px;margin-bottom:6px">Você vem?</legend>
    <div class="vem">
     <label><input type="radio" name="vem" value="sim" checked><span>Vou sim!</span></label>
-    <label><input type="radio" name="vem" value="talvez"><span>Talvez</span></label>
     <label><input type="radio" name="vem" value="nao"><span>Não vou poder</span></label>
    </div>
   </fieldset>
-  <div class="linha" id="qtds">
-   <div><label for="pAd">Adultos (com você)</label><input id="pAd" type="number" min="0" max="30" value="1" inputmode="numeric"></div>
-   <div><label for="pCr">Crianças</label><input id="pCr" type="number" min="0" max="30" value="0" inputmode="numeric"></div>
-  </div>
-  <div><label for="pMsg">Recadinho para a Lulu (opcional)</label><textarea id="pMsg" maxlength="500"></textarea></div>
   <div><button class="btn" type="submit" id="pBtn">Confirmar</button></div>
   <div id="pOut" role="status"></div>
  </form>
@@ -110,20 +105,20 @@ textarea{min-height:90px;resize:vertical}
 
 <style>
 .cat{margin-top:26px}
-.cat h3{font-size:24px;margin-bottom:6px}
+.cat h3{font-size:38px;margin-bottom:4px}
 .item{border-bottom:1px solid var(--line);padding:12px 0}
 .it{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;align-items:center}
 .nm{font-weight:800}
 .ct{font-size:14px;color:var(--soft)}
 .ct a{color:var(--plum);font-weight:800}
-.bar{height:8px;border-radius:9px;background:var(--lil2);overflow:hidden;grid-column:1/2}
-.bar i{display:block;height:100%;background:var(--plum)}
+.bar{height:9px;border-radius:9px;background:var(--acc2);overflow:hidden;grid-column:1/2}
+.bar i{display:block;height:100%;background:var(--lil)}
 .esg .nm,.esg .ct{opacity:.55}
-.esg .bar i{background:var(--ok)}
-.sel{grid-row:1/4;grid-column:2;min-height:44px;border-radius:12px;border:2px solid var(--plum);background:transparent;color:var(--plum);font-weight:800;padding:6px 14px}
-.esg .sel{border-color:var(--line);color:var(--soft)}
+.esg .bar i{background:var(--acc)}
+.sel{grid-row:1/4;grid-column:2;min-height:44px;border-radius:12px;border:0;background:var(--lil);color:var(--ink);font-weight:800;padding:6px 16px}
+.esg .sel{background:var(--acc2);color:var(--soft)}
 .fRes{display:grid;grid-template-columns:minmax(0,160px);gap:10px;margin-top:12px;align-items:end}
-.conf{background:var(--lil2);border-radius:18px;padding:16px;margin-top:12px}
+.conf{background:var(--acc2);border:1px solid var(--acc);border-radius:18px;padding:16px;margin-top:12px}
 .conf p{margin:0 0 12px;font-weight:700}
 .conf .acoes{display:flex;gap:10px;flex-wrap:wrap}
 .conf a.btn{text-decoration:none;display:inline-flex;align-items:center}
@@ -141,12 +136,12 @@ textarea{min-height:90px;resize:vertical}
 <style>
 #comissao h2{margin-bottom:14px}
 .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin:18px 0}
-.kpi{background:var(--lil2);border-radius:16px;padding:12px 14px}
+.kpi{background:#fff;border:1px solid var(--line);border-radius:16px;padding:12px 14px}
 .kpi b{display:block;font:600 30px/1.1 Fraunces,Georgia,serif}
 .kpi span{font-size:14px;color:var(--soft)}
 .tabs{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 14px}
-.tabs button{min-height:42px;border-radius:999px;border:1px solid var(--line);background:var(--bg);padding:6px 16px;font-weight:800}
-.tabs button[aria-pressed=true]{background:var(--lil);border-color:var(--plum)}
+.tabs button{min-height:42px;border-radius:999px;border:1px solid var(--edge);background:#fff;padding:6px 16px;font-weight:800}
+.tabs button[aria-pressed=true]{background:var(--lil);border-color:var(--edge)}
 .scroll{overflow-x:auto}
 table{border-collapse:collapse;width:100%;font-size:15px}
 th,td{text-align:left;padding:9px 8px;border-bottom:1px solid var(--line);vertical-align:top}
@@ -168,7 +163,7 @@ td.n{text-align:right;font-variant-numeric:tabular-nums}
  </form>
  <div id="dash" hidden>
   <div class="kpis">
-   <div class="kpi"><b id="kPes">0</b><span>pessoas confirmadas</span></div>
+   <div class="kpi"><b id="kPes">0</b><span>confirmados</span></div>
    <div class="kpi"><b id="kResp">0</b><span id="kRespL">respostas</span></div>
    <div class="kpi"><b id="kPresV">0</b><span id="kPresL">presentes escolhidos</span></div>
   </div>
@@ -177,7 +172,7 @@ td.n{text-align:right;font-variant-numeric:tabular-nums}
    <button data-t="tRes" aria-pressed="false">Últimas escolhas</button>
    <button data-t="tItens" aria-pressed="false">Por item</button>
   </div>
-  <div id="tConv"><div class="scroll"><table class="stack"><thead><tr><th>Nome</th><th>Vem?</th><th>Adultos</th><th>Crianças</th><th>Recado</th><th>Quando</th><th></th></tr></thead><tbody id="bConv"></tbody></table></div></div>
+  <div id="tConv"><div class="scroll"><table class="stack"><thead><tr><th>Nome</th><th>Vem?</th><th>Quando</th><th></th></tr></thead><tbody id="bConv"></tbody></table></div></div>
   <div id="tRes" hidden><div class="scroll"><table class="stack"><thead><tr><th>Presente</th><th>Qtd</th><th>Quando</th><th></th></tr></thead><tbody id="bRes"></tbody></table></div></div>
   <div id="tItens" hidden><div class="barras" id="bItens"></div></div>
   <div class="ferr">
@@ -223,18 +218,16 @@ addEventListener('hashchange',()=>{nav();scrollTo(0,0)});
 
 /* presença */
 const fP=$('#fPres');
-fP.addEventListener('change',()=>{const nao=fP.vem.value==='nao';$('#qtds').hidden=nao});
 fP.addEventListener('submit',async e=>{
  e.preventDefault();const out=$('#pOut');
  const nome=$('#pNome').value.trim();
  if(nome.length<2){msg(out,'err','Escreva seu nome, por favor.');$('#pNome').focus();return}
- const vem=fP.vem.value,nao=vem==='nao';
- const ad=nao?0:Math.max(0,Math.min(30,parseInt($('#pAd').value)||0)),cr=nao?0:Math.max(0,Math.min(30,parseInt($('#pCr').value)||0));
+ const vem=fP.vem.value;
  $('#pBtn').disabled=true;
  try{
-  await rpc('confirmar_presenca',{p_nome:nome,p_vem:vem,p_adultos:ad,p_criancas:cr,p_mensagem:$('#pMsg').value});
-  fP.reset();$('#qtds').hidden=false;
-  msg(out,'ok',vem==='sim'?`Oba, ${nome}! Presença confirmada. Que tal escolher um presente na aba Presentes?`:vem==='talvez'?`Obrigada, ${nome}! Se decidir, é só confirmar de novo aqui.`:`Obrigada por avisar, ${nome}! Vamos sentir sua falta.`);
+  await rpc('confirmar_presenca',{p_nome:nome,p_vem:vem,p_adultos:vem==='sim'?1:0,p_criancas:0,p_mensagem:null});
+  fP.reset();
+  msg(out,'ok',vem==='sim'?`Oba, ${nome}! Presença confirmada. Que tal escolher um presente na aba Presentes?`:`Obrigada por avisar, ${nome}! Vamos sentir sua falta.`);
  }catch(err){msg(out,'err','Não deu para enviar agora. Confira a internet e tente de novo.')}
  $('#pBtn').disabled=false;
 });
@@ -294,7 +287,7 @@ $('#lista').addEventListener('submit',async e=>{
 /* comissão */
 let codigo='';try{codigo=sessionStorage.getItem('cod_cha')||''}catch{}
 let dados=null;
-const rot={sim:'Sim',talvez:'Talvez',nao:'Não'};
+const rot={sim:'Sim',talvez:'Talvez',nao:'Não vai'};
 const quando=s=>{try{return new Date(s).toLocaleString('pt-BR',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'})}catch{return''}};
 async function painel(){
  try{
@@ -309,11 +302,11 @@ async function painel(){
 }
 function desDash(){
  const c=dados.convidados||[],r=dados.reservas||[],p=dados.presentes||[];
- let pes=0,s=0,t=0,n=0;for(const x of c){if(x.vem==='sim'){s++;pes+=(x.adultos||0)+(x.criancas||0)}else if(x.vem==='talvez')t++;else n++}
- $('#kPes').textContent=pes;$('#kResp').textContent=c.length;$('#kRespL').textContent=`respostas · ${s} sim, ${t} talvez, ${n} não`;
+ let s=0,n=0;for(const x of c){if(x.vem==='sim')s++;else n++}
+ $('#kPes').textContent=s;$('#kResp').textContent=c.length;$('#kRespL').textContent=`respostas · ${n} não vão poder`;
  const tot=p.reduce((a,i)=>a+i.limite,0),res=p.reduce((a,i)=>a+Math.min(i.reservados,i.limite),0);
  $('#kPresV').textContent=`${res} de ${tot}`;
- $('#bConv').innerHTML=c.length?c.map(x=>`<tr><td data-l="Nome"><b>${esc(x.nome)}</b></td><td data-l="Vem?">${esc(rot[x.vem]||x.vem)}</td><td data-l="Adultos" class="n">${esc(x.adultos)}</td><td data-l="Crianças" class="n">${esc(x.criancas)}</td><td data-l="Recado">${esc(x.mensagem)}</td><td data-l="Quando">${esc(quando(x.criado_em))}</td><td><button class="del" data-tipo="convidado" data-id="${esc(x.id)}" aria-label="Apagar">×</button></td></tr>`).join(''):'<tr><td colspan="7">Nenhuma resposta ainda.</td></tr>';
+ $('#bConv').innerHTML=c.length?c.map(x=>`<tr><td data-l="Nome"><b>${esc(x.nome)}</b></td><td data-l="Vem?">${esc(rot[x.vem]||x.vem)}</td><td data-l="Quando">${esc(quando(x.criado_em))}</td><td><button class="del" data-tipo="convidado" data-id="${esc(x.id)}" aria-label="Apagar">×</button></td></tr>`).join(''):'<tr><td colspan="4">Nenhuma resposta ainda.</td></tr>';
  $('#bRes').innerHTML=r.length?r.map(x=>`<tr><td data-l="Presente"><b>${esc(x.presente)}</b></td><td data-l="Qtd" class="n">${esc(x.qtd)}</td><td data-l="Quando">${esc(quando(x.criado_em))}</td><td><button class="del" data-tipo="reserva" data-id="${esc(x.id)}" aria-label="Apagar">×</button></td></tr>`).join(''):'<tr><td colspan="4">Nenhum presente escolhido ainda.</td></tr>';
  $('#bItens').innerHTML=p.map(i=>`<div class="row"><span><b>${esc(i.nome)}</b> <span class="ct">· ${esc(i.cat)}</span></span><span class="ct" style="text-align:right">${i.reservados} de ${i.limite}</span><div class="bar"><i style="width:${i.limite?Math.min(100,i.reservados/i.limite*100):100}%"></i></div></div>`).join('');
 }
@@ -326,7 +319,7 @@ $('#dash').addEventListener('click',async e=>{
 });
 function csv(nome,linhas){const t='﻿'+linhas.map(l=>l.map(v=>`"${String(v??'').replace(/"/g,'""')}"`).join(';')).join('\n');
  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([t],{type:'text/csv;charset=utf-8'}));a.download=nome;document.body.append(a);a.click();a.remove()}
-$('#csvConv').addEventListener('click',()=>csv('convidados.csv',[['Nome','Vem','Adultos','Crianças','Recado','Quando'],...(dados.convidados||[]).map(x=>[x.nome,rot[x.vem]||x.vem,x.adultos,x.criancas,x.mensagem,quando(x.criado_em)])]));
+$('#csvConv').addEventListener('click',()=>csv('convidados.csv',[['Nome','Vem','Quando'],...(dados.convidados||[]).map(x=>[x.nome,rot[x.vem]||x.vem,quando(x.criado_em)])]));
 $('#csvRes').addEventListener('click',()=>csv('presentes.csv',[['Presente','Categoria','Escolhidos','Limite'],...(dados.presentes||[]).map(x=>[x.nome,x.cat,x.reservados,x.limite])]));
 $('#atual').addEventListener('click',painel);
 $('#sair').addEventListener('click',()=>{codigo='';dados=null;try{sessionStorage.removeItem('cod_cha')}catch{};$('#cod').value='';$('#dash').hidden=true;$('#fCod').hidden=false;msg($('#cOut'),'','')});
