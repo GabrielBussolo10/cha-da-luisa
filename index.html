@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chá da Luísa</title>
+<meta name="description" content="Confirme sua presença no chá de bebê da Luísa e escolha um presente da lista.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='46' fill='%23b9a3e3'/%3E%3Ctext x='50' y='68' font-size='52' text-anchor='middle' fill='%232b1a47' font-family='Georgia'%3EL%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#1b1328);--ink:light-dark(#2b1a47,#efe8ff);--soft:light-dark(#6b5a88,#b9a9d6);--lil:light-dark(#d9ccf5,#3a2a5c);--lil2:light-dark(#f4effc,#251a38);--plum:light-dark(#5b3c99,#c9b5f5);--acc:light-dark(#f0b429,#f5c451);--ok:light-dark(#2e7d4f,#7fd1a0);--err:light-dark(#b3261e,#ffb4ab);--line:light-dark(#e6ddf5,#3a2d52)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;font-weight:600;line-height:1.05;margin:0}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--plum);outline-offset:2px}
+.wrap{max-width:860px;margin:0 auto;padding:0 16px}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{background:var(--lil);padding:36px 0 28px;text-align:center}
+header svg{width:120px;height:auto;display:block;margin:0 auto 10px}
+header h1{font-size:clamp(40px,10vw,60px)}
+header p{margin:8px 0 0;font-weight:700;color:var(--soft)}
+header .data{display:inline-block;margin-top:14px;background:var(--bg);border-radius:999px;padding:8px 18px;font-weight:800}
+</style>
+<header>
+ <div class="wrap">
+  <svg viewBox="0 0 160 120" aria-hidden="true">
+   <path d="M80 6v18M40 6v34M120 6v28" stroke="var(--plum)" stroke-width="2" opacity=".5"/>
+   <path d="M30 6h100" stroke="var(--plum)" stroke-width="3" stroke-linecap="round"/>
+   <circle cx="40" cy="48" r="9" fill="var(--acc)"/>
+   <path d="M120 34l3.5 7 7.5 1-5.5 5 1.5 7.5-7-3.5-7 3.5 1.5-7.5-5.5-5 7.5-1z" fill="var(--bg)" stroke="var(--plum)" stroke-width="2"/>
+   <path d="M60 36c5-5 12-7 20-7s15 2 20 7l12 10-8 10-7-5v56H63V51l-7 5-8-10z" fill="var(--bg)" stroke="var(--plum)" stroke-width="3" stroke-linejoin="round"/>
+   <path d="M71 32c2 4 6 6 9 6s7-2 9-6" fill="none" stroke="var(--plum)" stroke-width="3"/>
+   <text x="80" y="88" text-anchor="middle" font-family="Fraunces,Georgia,serif" font-size="28" fill="var(--plum)">L</text>
+  </svg>
+  <h1>Chá da Luísa</h1>
+  <p>A Lê e o Gab esperam você para celebrar a chegada da nossa filha</p>
+  <span class="data">Sábado, 23 de janeiro</span>
+ </div>
+</header>
+
+<style>
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;gap:6px;justify-content:center;padding-top:8px;padding-bottom:8px}
+nav a{text-decoration:none;color:var(--ink);font-weight:800;padding:10px 18px;border-radius:999px;min-height:44px;display:flex;align-items:center}
+nav a[aria-current=page]{background:var(--plum);color:var(--bg)}
+main{padding:26px 0 40px}
+h2{font-size:32px;margin-bottom:6px}
+.sub{color:var(--soft);margin:0 0 20px;max-width:60ch}
+.card{background:var(--lil2);border-radius:20px;padding:18px}
+label{display:block;font-weight:800;font-size:15px;margin-bottom:4px}
+input,select,textarea{width:100%;min-height:46px;border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:var(--bg);font-size:16px}
+textarea{min-height:90px;resize:vertical}
+.btn{min-height:48px;border:0;border-radius:14px;padding:10px 22px;font-weight:800;background:var(--plum);color:var(--bg)}
+.btn:disabled{opacity:.5;cursor:default}
+.btn.ghost{background:transparent;color:var(--plum);border:2px solid var(--plum)}
+.msg{border-radius:14px;padding:12px 14px;margin-top:14px;font-weight:700}
+.msg.ok{background:color-mix(in srgb,var(--ok) 15%,transparent);color:var(--ok)}
+.msg.err{background:color-mix(in srgb,var(--err) 15%,transparent);color:var(--err)}
+.carregando{color:var(--soft);padding:24px 0}
+</style>
+<nav><div class="wrap">
+ <a href="#presenca">Presença</a>
+ <a href="#presentes">Presentes</a>
+</div></nav>
+
+<main><div class="wrap">
+
+<style>
+#fPres{display:grid;gap:14px}
+.linha{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.vem{display:flex;gap:8px;flex-wrap:wrap}
+.vem label{flex:1 1 90px;margin:0;font-weight:800;text-align:center;border:2px solid var(--line);border-radius:14px;padding:12px 8px;background:var(--bg);cursor:pointer}
+.vem input{position:absolute;opacity:0;width:1px;height:1px}
+.vem input:checked+span{color:var(--plum)}
+.vem label:has(input:checked){border-color:var(--plum);background:var(--lil)}
+.vem label:has(input:focus-visible){outline:3px solid var(--plum);outline-offset:2px}
+</style>
+<section id="presenca" hidden>
+ <h2>Confirme sua presença</h2>
+ <p class="sub">Conta pra gente se você vem e quantas pessoas vêm com você. Confirme até 16 de janeiro, por favor.</p>
+ <form id="fPres" class="card" novalidate>
+  <div><label for="pNome">Seu nome</label><input id="pNome" autocomplete="name" maxlength="80" required></div>
+  <fieldset style="border:0;padding:0;margin:0">
+   <legend style="font-weight:800;font-size:15px;margin-bottom:6px">Você vem?</legend>
+   <div class="vem">
+    <label><input type="radio" name="vem" value="sim" checked><span>Vou sim!</span></label>
+    <label><input type="radio" name="vem" value="talvez"><span>Talvez</span></label>
+    <label><input type="radio" name="vem" value="nao"><span>Não vou poder</span></label>
+   </div>
+  </fieldset>
+  <div class="linha" id="qtds">
+   <div><label for="pAd">Adultos (com você)</label><input id="pAd" type="number" min="0" max="30" value="1" inputmode="numeric"></div>
+   <div><label for="pCr">Crianças</label><input id="pCr" type="number" min="0" max="30" value="0" inputmode="numeric"></div>
+  </div>
+  <div><label for="pMsg">Recadinho para a Lulu (opcional)</label><textarea id="pMsg" maxlength="500"></textarea></div>
+  <div><button class="btn" type="submit" id="pBtn">Confirmar</button></div>
+  <div id="pOut" role="status"></div>
+ </form>
+</section>
+
+<style>
+.cat{margin-top:26px}
+.cat h3{font-size:24px;margin-bottom:6px}
+.item{border-bottom:1px solid var(--line);padding:12px 0}
+.it{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;align-items:center}
+.nm{font-weight:800}
+.ct{font-size:14px;color:var(--soft)}
+.ct a{color:var(--plum);font-weight:800}
+.bar{height:8px;border-radius:9px;background:var(--lil2);overflow:hidden;grid-column:1/2}
+.bar i{display:block;height:100%;background:var(--plum)}
+.esg .nm,.esg .ct{opacity:.55}
+.esg .bar i{background:var(--ok)}
+.sel{grid-row:1/4;grid-column:2;min-height:44px;border-radius:12px;border:2px solid var(--plum);background:transparent;color:var(--plum);font-weight:800;padding:6px 14px}
+.esg .sel{border-color:var(--line);color:var(--soft)}
+.fRes{display:grid;grid-template-columns:minmax(0,1fr) 90px;gap:10px;margin-top:12px;align-items:end}
+.fRes .acoes{grid-column:1/-1;display:flex;gap:10px;flex-wrap:wrap}
+.filtro{display:flex;gap:10px;align-items:center;margin-bottom:6px;font-weight:700}
+.filtro input{width:22px;min-height:22px;height:22px;accent-color:var(--plum)}
+</style>
+<section id="presentes" hidden>
+ <h2>Lista de presentes</h2>
+ <p class="sub">Escolha um presente para a Luísa. Você vê quantos ainda faltam de cada item. Seu nome fica só com a família, para a gente agradecer, e ninguém mais vê quem escolheu o quê.</p>
+ <label class="filtro"><input type="checkbox" id="soFalta" checked> Mostrar só o que ainda falta</label>
+ <div id="lista"><p class="carregando">Carregando a lista…</p></div>
+</section>
+
+<style>
+#comissao h2{margin-bottom:14px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin:18px 0}
+.kpi{background:var(--lil2);border-radius:16px;padding:12px 14px}
+.kpi b{display:block;font:600 30px/1.1 Fraunces,Georgia,serif}
+.kpi span{font-size:14px;color:var(--soft)}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 14px}
+.tabs button{min-height:42px;border-radius:999px;border:1px solid var(--line);background:var(--bg);padding:6px 16px;font-weight:800}
+.tabs button[aria-pressed=true]{background:var(--lil);border-color:var(--plum)}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:9px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:13px;color:var(--soft)}
+td.n{text-align:right;font-variant-numeric:tabular-nums}
+.del{border:0;background:transparent;color:var(--soft);min-width:40px;min-height:40px;border-radius:10px;font-size:18px}
+.del.conf{background:var(--err);color:var(--bg);font-size:13px;font-weight:800}
+.barras .row{display:grid;grid-template-columns:minmax(0,1fr) 70px;gap:4px 10px;padding:8px 0;border-bottom:1px solid var(--line)}
+.barras .bar{grid-column:1/-1}
+.ferr{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:6.5em;margin-inline-start:-7em;color:var(--soft);font-size:12px}.stack td:empty{display:none}}
+</style>
+<section id="comissao" hidden>
+ <h2>Área da comissão</h2>
+ <form id="fCod" class="card" style="display:grid;gap:12px;max-width:420px">
+  <div><label for="cod">Código da comissão</label><input id="cod" type="password" autocomplete="off"></div>
+  <button class="btn" type="submit">Entrar</button>
+  <div id="cOut" role="status"></div>
+ </form>
+ <div id="dash" hidden>
+  <div class="kpis">
+   <div class="kpi"><b id="kPes">0</b><span>pessoas confirmadas</span></div>
+   <div class="kpi"><b id="kResp">0</b><span id="kRespL">respostas</span></div>
+   <div class="kpi"><b id="kPresV">0</b><span id="kPresL">presentes escolhidos</span></div>
+  </div>
+  <div class="tabs" id="dTabs">
+   <button data-t="tConv" aria-pressed="true">Convidados</button>
+   <button data-t="tRes" aria-pressed="false">Quem dá o quê</button>
+   <button data-t="tItens" aria-pressed="false">Por item</button>
+  </div>
+  <div id="tConv"><div class="scroll"><table class="stack"><thead><tr><th>Nome</th><th>Vem?</th><th>Adultos</th><th>Crianças</th><th>Recado</th><th>Quando</th><th></th></tr></thead><tbody id="bConv"></tbody></table></div></div>
+  <div id="tRes" hidden><div class="scroll"><table class="stack"><thead><tr><th>Presente</th><th>Quem</th><th>Qtd</th><th>Quando</th><th></th></tr></thead><tbody id="bRes"></tbody></table></div></div>
+  <div id="tItens" hidden><div class="barras" id="bItens"></div></div>
+  <div class="ferr">
+   <button class="btn ghost" id="csvConv">Baixar convidados (CSV)</button>
+   <button class="btn ghost" id="csvRes">Baixar presentes (CSV)</button>
+   <button class="btn ghost" id="atual">Atualizar</button>
+   <button class="btn ghost" id="sair">Sair</button>
+  </div>
+ </div>
+</section>
+
+</div></main>
+
+<style>
+footer{border-top:1px solid var(--line);padding:22px 0 40px;text-align:center;font-size:14px;color:var(--soft)}
+footer a{color:var(--soft)}
+</style>
+<footer><div class="wrap">Feito com carinho para a Luísa 💜 · <a href="#comissao">Comissão</a></div></footer>
+
+<script>
+{
+const URL_SB='https://sislnrvriagafnthyono.supabase.co/rest/v1/rpc/';
+const KEY='sb_publishable_UQ9rgDig2Waql1shQUqXrw_-EIwIPN0';
+const CATS=['Roupinhas','Quarto','Higiene','Cama e banho','Amamentação','Passeio','Para a mamãe'];
+const $=s=>document.querySelector(s);
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+async function rpc(fn,body){
+ const r=await fetch(URL_SB+fn,{method:'POST',headers:{apikey:KEY,'Content-Type':'application/json'},body:JSON.stringify(body||{})});
+ const t=await r.text();let j=null;try{j=t?JSON.parse(t):null}catch{}
+ if(!r.ok){const e=new Error((j&&j.message)||'erro');e.raw=j;throw e}
+ return j;
+}
+function msg(el,tipo,texto){el.innerHTML=texto?`<div class="msg ${tipo}">${esc(texto)}</div>`:''}
+
+/* navegação */
+const secs=['presenca','presentes','comissao'];
+function nav(){const h=location.hash.slice(1);const a=secs.includes(h)?h:'presenca';
+ for(const s of secs)$('#'+s).hidden=s!==a;
+ for(const l of document.querySelectorAll('nav a')){if(l.getAttribute('href')==='#'+a)l.setAttribute('aria-current','page');else l.removeAttribute('aria-current')}
+ if(a==='presentes'&&!itens.length)carregar();
+ if(a==='comissao'&&codigo)painel();}
+addEventListener('hashchange',()=>{nav();scrollTo(0,0)});
+
+/* presença */
+const fP=$('#fPres');
+fP.addEventListener('change',()=>{const nao=fP.vem.value==='nao';$('#qtds').hidden=nao});
+fP.addEventListener('submit',async e=>{
+ e.preventDefault();const out=$('#pOut');
+ const nome=$('#pNome').value.trim();
+ if(nome.length<2){msg(out,'err','Escreva seu nome, por favor.');$('#pNome').focus();return}
+ const vem=fP.vem.value,nao=vem==='nao';
+ const ad=nao?0:Math.max(0,Math.min(30,parseInt($('#pAd').value)||0)),cr=nao?0:Math.max(0,Math.min(30,parseInt($('#pCr').value)||0));
+ $('#pBtn').disabled=true;
+ try{
+  await rpc('confirmar_presenca',{p_nome:nome,p_vem:vem,p_adultos:ad,p_criancas:cr,p_mensagem:$('#pMsg').value});
+  fP.reset();$('#qtds').hidden=false;
+  msg(out,'ok',vem==='sim'?`Oba, ${nome}! Presença confirmada. Que tal escolher um presente na aba Presentes?`:vem==='talvez'?`Obrigada, ${nome}! Se decidir, é só confirmar de novo aqui.`:`Obrigada por avisar, ${nome}! Vamos sentir sua falta.`);
+ }catch(err){msg(out,'err','Não deu para enviar agora. Confira a internet e tente de novo.')}
+ $('#pBtn').disabled=false;
+});
+
+/* presentes */
+let itens=[],aberto=null;
+async function carregar(){
+ try{itens=await rpc('lista_presentes');desenha()}
+ catch{$('#lista').innerHTML='<p class="msg err">Não consegui carregar a lista. Recarregue a página em instantes.</p>'}
+}
+function desenha(){
+ const so=$('#soFalta').checked;
+ const vis=itens.filter(i=>!so||i.reservados<i.limite||i.id===aberto);
+ const html=CATS.concat([...new Set(vis.map(i=>i.cat))].filter(c=>!CATS.includes(c))).map(c=>{
+  const l=vis.filter(i=>i.cat===c);if(!l.length)return'';
+  return `<div class="cat"><h3>${esc(c)}</h3>${l.map(i=>{
+   const falta=Math.max(0,i.limite-i.reservados),esg=falta===0;
+   const link=/^https:\/\//.test(i.link||'')?` · <a href="${esc(i.link)}" target="_blank" rel="noopener">ver modelo</a>`:'';
+   return `<div class="item${esg?' esg':''}" data-id="${esc(i.id)}"><div class="it">
+    <span class="nm">${esc(i.nome)}</span>
+    <button class="sel" ${esg?'disabled':''} aria-expanded="${aberto===i.id}">${esg?'Completo':'Vou dar'}</button>
+    <span class="ct">${esg?'Já temos todos 💜':`Faltam ${falta} de ${i.limite}`}${i.nota?' · '+esc(i.nota):''}${link}</span>
+    <div class="bar"><i style="width:${i.limite?Math.min(100,i.reservados/i.limite*100):100}%"></i></div></div>
+    ${aberto===i.id&&!esg?`<form class="fRes"><div><label for="rN">Seu nome</label><input id="rN" maxlength="80" autocomplete="name" required></div>
+     <div><label for="rQ">Quantos</label><select id="rQ">${Array.from({length:Math.min(falta,10)},(_,k)=>`<option>${k+1}</option>`).join('')}</select></div>
+     <div class="acoes"><button class="btn" type="submit">Confirmar presente</button><button class="btn ghost" type="button" data-cancel>Cancelar</button></div><div class="saida" role="status" style="grid-column:1/-1"></div></form>`:''}
+   </div>`}).join('')}</div>`}).join('');
+ $('#lista').innerHTML=html||'<p class="carregando">A lista está completa! Obrigada a todos 💜</p>';
+ if(aberto){const n=$('#rN');if(n)n.focus()}
+}
+$('#soFalta').addEventListener('change',desenha);
+$('#lista').addEventListener('click',e=>{
+ const s=e.target.closest('.sel');if(s&&!s.disabled){const id=s.closest('.item').dataset.id;aberto=aberto===id?null:id;desenha();return}
+ if(e.target.closest('[data-cancel]')){aberto=null;desenha()}
+});
+$('#lista').addEventListener('submit',async e=>{
+ e.preventDefault();const f=e.target,out=f.querySelector('.saida'),id=f.closest('.item').dataset.id;
+ const nome=f.querySelector('#rN').value.trim(),q=parseInt(f.querySelector('#rQ').value)||1;
+ if(nome.length<2){msg(out,'err','Escreva seu nome, por favor.');return}
+ const b=f.querySelector('button[type=submit]');b.disabled=true;
+ try{
+  await rpc('reservar_presente',{p_id:id,p_nome:nome,p_qtd:q});
+  const it=itens.find(i=>i.id===id);aberto=null;await carregar();
+  const el=document.querySelector(`.item[data-id="${CSS.escape(id)}"]`);
+  const ok=document.createElement('div');ok.className='msg ok';ok.textContent=`Obrigada, ${nome}! ${q>1?q+' unidades de ':''}${it?it.nome:'Presente'} ficou reservado para você.`;
+  if(el)el.append(ok);else $('#lista').prepend(ok);
+ }catch(err){
+  const m=(err.message||'');
+  if(m.startsWith('sem_vagas')){const v=parseInt(m.split(':')[1])||0;msg(out,'err',v?`Alguém chegou antes! Agora só faltam ${v}.`:'Alguém chegou antes e este item já está completo.');await carregar();}
+  else msg(out,'err','Não deu para reservar agora. Tente de novo em instantes.');
+  b.disabled=false;
+ }
+});
+
+/* comissão */
+let codigo='';try{codigo=sessionStorage.getItem('cod_cha')||''}catch{}
+let dados=null;
+const rot={sim:'Sim',talvez:'Talvez',nao:'Não'};
+const quando=s=>{try{return new Date(s).toLocaleString('pt-BR',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'})}catch{return''}};
+async function painel(){
+ try{
+  dados=await rpc('painel_comissao',{p_codigo:codigo});
+  try{sessionStorage.setItem('cod_cha',codigo)}catch{}
+  $('#fCod').hidden=true;$('#dash').hidden=false;desDash();
+ }catch(err){
+  $('#fCod').hidden=false;$('#dash').hidden=true;
+  if((err.message||'').includes('codigo_invalido')){codigo='';try{sessionStorage.removeItem('cod_cha')}catch{};msg($('#cOut'),'err','Código incorreto.')}
+  else msg($('#cOut'),'err','Não deu para carregar agora.');
+ }
+}
+function desDash(){
+ const c=dados.convidados||[],r=dados.reservas||[],p=dados.presentes||[];
+ let pes=0,s=0,t=0,n=0;for(const x of c){if(x.vem==='sim'){s++;pes+=(x.adultos||0)+(x.criancas||0)}else if(x.vem==='talvez')t++;else n++}
+ $('#kPes').textContent=pes;$('#kResp').textContent=c.length;$('#kRespL').textContent=`respostas · ${s} sim, ${t} talvez, ${n} não`;
+ const tot=p.reduce((a,i)=>a+i.limite,0),res=p.reduce((a,i)=>a+Math.min(i.reservados,i.limite),0);
+ $('#kPresV').textContent=`${res} de ${tot}`;
+ $('#bConv').innerHTML=c.length?c.map(x=>`<tr><td data-l="Nome"><b>${esc(x.nome)}</b></td><td data-l="Vem?">${esc(rot[x.vem]||x.vem)}</td><td data-l="Adultos" class="n">${esc(x.adultos)}</td><td data-l="Crianças" class="n">${esc(x.criancas)}</td><td data-l="Recado">${esc(x.mensagem)}</td><td data-l="Quando">${esc(quando(x.criado_em))}</td><td><button class="del" data-tipo="convidado" data-id="${esc(x.id)}" aria-label="Apagar">×</button></td></tr>`).join(''):'<tr><td colspan="7">Nenhuma resposta ainda.</td></tr>';
+ $('#bRes').innerHTML=r.length?r.map(x=>`<tr><td data-l="Presente"><b>${esc(x.presente)}</b></td><td data-l="Quem">${esc(x.nome)}</td><td data-l="Qtd" class="n">${esc(x.qtd)}</td><td data-l="Quando">${esc(quando(x.criado_em))}</td><td><button class="del" data-tipo="reserva" data-id="${esc(x.id)}" aria-label="Apagar">×</button></td></tr>`).join(''):'<tr><td colspan="5">Nenhum presente escolhido ainda.</td></tr>';
+ $('#bItens').innerHTML=p.map(i=>`<div class="row"><span><b>${esc(i.nome)}</b> <span class="ct">· ${esc(i.cat)}</span></span><span class="ct" style="text-align:right">${i.reservados} de ${i.limite}</span><div class="bar"><i style="width:${i.limite?Math.min(100,i.reservados/i.limite*100):100}%"></i></div></div>`).join('');
+}
+$('#fCod').addEventListener('submit',e=>{e.preventDefault();codigo=$('#cod').value.trim();if(codigo)painel()});
+$('#dTabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;for(const x of $('#dTabs').children){x.setAttribute('aria-pressed',x===b);$('#'+x.dataset.t).hidden=x!==b}});
+$('#dash').addEventListener('click',async e=>{
+ const b=e.target.closest('.del');if(!b)return;
+ if(!b.classList.contains('conf')){b.classList.add('conf');b.textContent='Apagar?';setTimeout(()=>{b.classList.remove('conf');b.textContent='×'},4000);return}
+ b.disabled=true;try{await rpc('apagar_registro',{p_codigo:codigo,p_tipo:b.dataset.tipo,p_id:b.dataset.id});await painel()}catch{b.disabled=false}
+});
+function csv(nome,linhas){const t='﻿'+linhas.map(l=>l.map(v=>`"${String(v??'').replace(/"/g,'""')}"`).join(';')).join('\n');
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([t],{type:'text/csv;charset=utf-8'}));a.download=nome;document.body.append(a);a.click();a.remove()}
+$('#csvConv').addEventListener('click',()=>csv('convidados.csv',[['Nome','Vem','Adultos','Crianças','Recado','Quando'],...(dados.convidados||[]).map(x=>[x.nome,rot[x.vem]||x.vem,x.adultos,x.criancas,x.mensagem,quando(x.criado_em)])]));
+$('#csvRes').addEventListener('click',()=>csv('presentes.csv',[['Presente','Categoria','Quem','Quantidade','Quando'],...(dados.reservas||[]).map(x=>[x.presente,x.cat,x.nome,x.qtd,quando(x.criado_em)])]));
+$('#atual').addEventListener('click',painel);
+$('#sair').addEventListener('click',()=>{codigo='';dados=null;try{sessionStorage.removeItem('cod_cha')}catch{};$('#cod').value='';$('#dash').hidden=true;$('#fCod').hidden=false;msg($('#cOut'),'','')});
+
+nav();
+}
+</script>
+</body>
+</html>
